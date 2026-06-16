@@ -4,11 +4,12 @@ import os
 
 @pytest.fixture(scope="session")
 def browser():
-    playwright = sync_playwright().start()
-    headless = os.getenv("HEADLESS", "false").lower() == "true"
-    browser = playwright.chromium.launch(headless=headless)
-    yield browser
-    browser.close()
+    with sync_playwright() as playwright:
+        # headless=True on CI, False locally for debugging
+        headless = os.environ.get("CI", "false") == "true"
+        browser = playwright.chromium.launch(headless=headless)
+        yield browser
+        browser.close()
     playwright.stop()
 
 @pytest.fixture
