@@ -6,9 +6,10 @@ class BasePage:
     def __init__(self, page: Page):
         self.page = page
 
-    def navigate(self, url: str) -> None:
+    # pages/base_page.py
+    def navigate(self, url: str):
         self.page.goto(url)
-        self.page.wait_for_load_state("networkidle")
+        self.page.wait_for_load_state("domcontentloaded")  # ✅ faster & reliable
 
     def click(self, selector: str) -> None:
         self.page.click(selector)
