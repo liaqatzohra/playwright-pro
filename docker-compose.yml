@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  test:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: playwright-tests
+
+    environment:
+      - PYTHONUNBUFFERED=1
+      - HEADLESS=true
+
+    volumes:
+      - ./reports:/app/reports
+
+    working_dir: /app
+
+    command: pytest features/ -v --html=reports/report.html --self-contained-html
