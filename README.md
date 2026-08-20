@@ -149,14 +149,14 @@ playwright-pro/
 
 ```bash
 # Run all tests
-pytest features/ -v
+pytest -v
 
 # Run specific feature
 pytest features/login.feature -v
 
 # Run with headful browser (see window)
 # Edit .env: HEADLESS=false
-pytest features/ -v
+pytest -v       or     pytest --headed
 
 # Generate HTML report
 pytest features/ -v --html=reports/report.html --self-contained-html
